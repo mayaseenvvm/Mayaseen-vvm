@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+/* Colours: change them here */
+:root{--bg:#FDFBF7;--alt:#F6ECD2;--card:#FFFFFF;--accent:#E6CC8A;--text:#1F2937;--muted:#4B5563;--head:#5A1224;--title:#7B1E34}
+body.dark{--bg:#22070F;--alt:#2E0A15;--card:#43101F;--text:#F3F4F6;--muted:#E4CFD3;--head:#F3F4F6;--title:#E6CC8A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;background:var(--bg);color:var(--head);transition:background .3s}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.8rem 5%;background:#5A1224;color:#fff}
+.logo{margin-right:auto;font-weight:700}
+a{color:inherit;text-decoration:none}
+#links{display:flex;flex-wrap:wrap;width:100%;order:3}
+#links a{padding:.3rem .7rem;border-radius:8px}
+#links a.active,#links a:hover{background:var(--accent);color:#5A1224}
+.icon{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+.menu{display:none}
+
+/* Layout */
+section{padding:4rem max(5%,calc((100% - 1100px)/2))}
+.gold{background:linear-gradient(135deg,var(--alt),var(--bg) 180%)}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.1}
+h2{font-size:2rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.2rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.card{background:var(--card);color:var(--text);padding:1.4rem;border-radius:16px;border:1px solid #5A122414;box-shadow:0 6px 20px #5A122414;transition:transform .25s}
+.grid>.card:hover{transform:translateY(-6px)}
+.card p,.card li{color:var(--muted)}
+.card h3,.card .accent{color:var(--title)}
+
+/* Hero */
+.hero{display:flex;flex-wrap:wrap-reverse;gap:2rem;align-items:center;position:relative;overflow:hidden;min-height:85vh}
+.hero .card{flex:1 1 320px;position:relative;z-index:1}
+.photo{width:min(260px,70vw);height:auto;border-radius:50%;border:6px solid var(--accent);margin:auto}
+.typing{font-family:Consolas,monospace;font-size:1.15rem}
+.floaters span{position:absolute;font:700 2.5rem Consolas,monospace;opacity:.25;animation:float 7s ease-in-out infinite alternate}
+.floaters span:nth-child(1){top:6%;left:8%}.floaters span:nth-child(2){top:12%;right:10%;animation-delay:-2s}
+.floaters span:nth-child(3){bottom:8%;right:35%;animation-delay:-4s}.floaters span:nth-child(4){bottom:4%;left:4%}
+@keyframes float{to{transform:translateY(-30px) rotate(8deg)}}
+
+/* Buttons, tags, images */
+.btn{display:inline-block;background:var(--accent);color:#5A1224;border:2px solid var(--accent);border-radius:30px;padding:.55rem 1.2rem;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:.25s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--head)}
+#filters .btn{background:#5A1224;color:#fff}
+#filters .btn.on{background:#fff;color:#5A1224}
+.card img,dialog img{width:100%;border-radius:10px;margin:.6rem 0}
+.card ul{padding-left:1.2rem}
+
+/* Timeline */
+.timeline{list-style:none;border-left:4px solid var(--head);padding-left:1.2rem}
+.timeline li{margin-bottom:1rem}
+
+/* Form, popup, extras */
+.two{align-items:start}
+label{display:block;margin-bottom:.7rem}
+input,textarea{display:block;width:100%;padding:.6rem;border:1px solid #8892A6;border-radius:8px;font:inherit}
+dialog{margin:auto;width:min(500px,92vw);border:0;border-radius:16px;padding:1.2rem}
+dialog::backdrop{background:#000a}
+footer{text-align:center;padding:1.5rem;background:#5A1224;color:#B8C1D1}
+#topBtn{position:fixed;right:1rem;bottom:1rem;display:none;border-color:#5A1224}
+#toast{box-shadow:0 4px 16px #0005;position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);width:max-content;max-width:90vw;background:#fff;color:#5A1224;padding:.6rem 1rem;border-radius:8px}
+#toast:empty{display:none}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+
+@media(max-width:700px){
+  .menu{display:block}
+  #links{display:none;flex-direction:column}
+  #links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* ===== Comic style ===== */
+:root{--bg:#FFE14D;--alt:#5CE1E6;--card:#fff;--accent:#FF5DA2;--text:#17123B;--muted:#2F2A55;--head:#17123B;--title:#5B21B6}
+body.dark{--bg:#1B1246;--alt:#35126B;--card:#fff;--text:#17123B;--muted:#2F2A55;--head:#fff;--title:#5B21B6}
+body{font-family:"Comic Neue","Comic Sans MS",cursive;font-size:1.08rem;font-weight:700;
+  background-image:radial-gradient(#00000018 2px,transparent 2px);background-size:18px 18px}
+h1,h2,h3,.logo{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.05em}
+h1{color:#FF3D8B;-webkit-text-stroke:2px #17123B;text-shadow:5px 5px 0 #5CE1E6;animation:bounce 2s ease-in-out infinite}
+h2{font-size:2.6rem;display:inline-block;transform:rotate(-2deg);background:#fff;color:#17123B;padding:.1rem 1rem;border:3px solid #17123B;box-shadow:6px 6px 0 #FF5DA2}
+h3{font-size:1.5rem}
+.nav{background:#5B21B6;border-bottom:5px solid #17123B}
+.gold{background:var(--alt)}
+.card{border:4px solid #17123B;box-shadow:8px 8px 0 #17123B}
+.grid>.card:nth-child(4n+2){background:#FFF3B0}
+.grid>.card:nth-child(4n+3){background:#D9F99D}
+.grid>.card:nth-child(4n){background:#FFD6E8}
+.grid>.card:hover{transform:translateY(-8px) rotate(-2deg);box-shadow:12px 12px 0 #17123B}
+.btn,#filters .btn{border:3px solid #17123B;box-shadow:4px 4px 0 #17123B;color:#17123B;background:#FF8FC0}
+.btn.alt{background:#5CE1E6;color:#17123B}
+#filters .btn.on{background:#FFE14D}
+.btn:hover{animation:wiggle .4s infinite}
+.photo{border:6px dashed #17123B;animation:bounce 3s ease-in-out infinite}
+.floaters span{opacity:.8;color:#FF3D8B}
+.js .reveal.show .card{animation:pop .6s backwards}
+.js .reveal.show .card:nth-child(2n){animation-delay:.15s}
+.burst{position:fixed;z-index:20;pointer-events:none;font:2rem Bangers,Impact,sans-serif;color:#FF3D8B;-webkit-text-stroke:1px #17123B;animation:burst .7s forwards}
+@keyframes bounce{50%{translate:0 -10px}}
+@keyframes wiggle{25%{rotate:-4deg}75%{rotate:4deg}}
+@keyframes pop{from{scale:.5;opacity:0}70%{scale:1.05}}
+@keyframes burst{from{translate:-50% -50%;scale:.3}to{translate:-50% -140%;scale:1.4;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.burst{display:none}}
+
+/* ===== White, red and blue ===== */
+:root{--bg:#FFFFFF;--alt:#DCE8FF;--card:#fff;--accent:#D62828;--text:#0B1B4D;--muted:#1F2A52;--head:#0B1B4D;--title:#1D4ED8}
+body.dark{--bg:#07133A;--alt:#0E2466;--card:#fff;--text:#0B1B4D;--muted:#1F2A52;--head:#fff;--title:#1D4ED8}
+.nav{background:#1D4ED8;border-bottom-color:#D62828}
+#links a.active,#links a:hover{background:#fff;color:#D62828}
+h1{color:#D62828;-webkit-text-stroke:2px #0B1B4D;text-shadow:5px 5px 0 #1D4ED8}
+h2{box-shadow:6px 6px 0 #D62828}
+.grid>.card:nth-child(n){background:#fff}
+.grid>.card:nth-child(even){background:#EAF1FF}
+.grid>.card:nth-child(3n){background:#FFE5E5}
+.btn,#filters .btn{background:#D62828;color:#fff}
+.btn.alt,#filters .btn{background:#1D4ED8;color:#fff}
+#filters .btn.on{background:#D62828}
+.floaters span,.floaters span:nth-child(even){color:#D62828}
+.floaters span:nth-child(odd){color:#1D4ED8}
+.burst{color:#D62828;-webkit-text-stroke-color:#0B1B4D}
+.hero{background:none}
+
+/* ===== Road and vehicles ===== */
+.road{position:relative;height:84px;overflow:hidden;background:#263056;border-block:5px solid #0B1B4D}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:12px;border-top:5px dashed #fff}
+.road span{position:absolute;z-index:1;bottom:14px;left:calc(var(--i) * 20%);font-size:3rem;line-height:1;animation:drive 12s linear infinite;animation-delay:calc(var(--i) * -2.4s)}
+/* flashing lights on emergency vehicles */
+.road .siren::before{content:"";position:absolute;top:-6px;left:40%;width:12px;height:12px;border-radius:50%;background:#ff1f1f;animation:flash .5s steps(1) infinite}
+@keyframes drive{from{left:100%}to{left:-80px}}
+@keyframes flash{50%{background:#2f7bff;box-shadow:0 0 14px 5px #2f7bff}}
+
+/* ===== Extra lanes ===== */
+.road span{animation-duration:24s}
+.road.sky{background:#BFE3FF}
+.road.sky::after{display:none}
+.road.rail{background:#d9d2c5}
+.road.rail::after{border-top:6px double #4a4038}
+.road.water{background:#1D7BD8}
+.road.water::after{border-top:5px dotted #fff}
+
+/* ===== Traffic signals ===== */
+.signal{position:absolute;z-index:2;left:10px;top:6px;display:grid;gap:4px;padding:5px;background:#111;border:2px solid #fff;border-radius:8px}
+.signal b{width:15px;height:15px;border-radius:50%;background:#444}
+body[data-signal="red"] .signal b:nth-child(1){background:#ff2d2d;box-shadow:0 0 10px #ff2d2d}
+body[data-signal="yellow"] .signal b:nth-child(2){background:#ffd21f;box-shadow:0 0 10px #ffd21f}
+body[data-signal="green"] .signal b:nth-child(3){background:#22e05a;box-shadow:0 0 10px #22e05a}
+body[data-signal="red"] .road:not(.sky):not(.water) span{animation-play-state:paused}
+
+/* ===== Cartoon vehicles ===== */
+.road span svg{display:block;overflow:visible}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+body[data-signal="red"] .road:not(.sky):not(.water) .wheel{animation-play-state:paused}
+
+/* ===== Smaller traffic ===== */
+.road{height:46px;border-block-width:2px}
+.road::after{bottom:5px;border-top-width:2px}
+.road span{bottom:6px;font-size:1.5rem}
+.road span svg{width:42px;height:26px}
+.road .siren::before{width:7px;height:7px;top:-3px}
+.signal{top:4px;left:6px;gap:2px;padding:3px;border-width:1px}
+.signal b{width:8px;height:8px}
+
+/* ===== Game ===== */
+#game .card{max-width:600px;margin-top:1rem;text-align:center}
+#game .card p{max-width:none}
+#arena{position:relative;height:260px;margin:.8rem 0;background:#EAF1FF;border:3px dashed #1D4ED8;border-radius:12px;overflow:hidden}
+#bug{position:absolute;background:none;border:0;font-size:2.4rem;cursor:pointer;touch-action:manipulation}
+
+/* ===== Road rush ===== */
+#drive .card{max-width:600px;margin-top:1rem;text-align:center}
+#drive .card p{max-width:none}
+.drivebox .row{justify-content:center}
+#track{position:relative;height:210px;overflow:hidden;border-radius:12px;background:repeating-linear-gradient(#3a4468 0 68px,#fff 68px 70px)}
+.racer{position:absolute;width:80px;height:50px}
+.racer svg{width:100%;height:100%}
+#player{left:4%;transform:scaleX(-1);transition:top .12s}
+
+
+/* ===== Welcome text ===== */
+#hello{width:100%;max-width:none;text-align:center;font:clamp(2.6rem,9vw,5rem)/1.2 Bangers,Impact,sans-serif;color:var(--head);position:relative;z-index:1}
+#hello span{display:inline-block;text-shadow:3px 3px 0 #D62828;animation:drop .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.hero{align-content:center}
+@keyframes drop{from{transform:translateY(-200px) rotate(-40deg);opacity:0}}
+#hello{padding:1rem 5% 0}
+
+/* ===== Waving hand ===== */
+#hello #hand{text-shadow:none;vertical-align:middle;animation:none}
+#hand svg{width:1.1em;height:1.45em;transform-origin:50% 90%;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{rotate:0deg}10%,30%,50%{rotate:18deg}20%,40%{rotate:-12deg}}
+#ride{font:inherit;padding:.3rem .6rem;border:3px solid #17123B;border-radius:8px;margin-left:.4rem}
+#drive{margin-top:2.5rem}
+
+/* ===== Steady game buttons ===== */
+#game .btn:hover{animation:none;transform:none}
+#game .btn,#arena,#track{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#game .btn:disabled{opacity:.5;cursor:default}
